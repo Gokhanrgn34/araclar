@@ -110,7 +110,7 @@ class ParkingActivity : Screen() {
         super.onResume()
         sense.start(Sensor.TYPE_PRESSURE)
         sense.start(Sensor.TYPE_ROTATION_VECTOR)
-        need(Manifest.permission.ACCESS_FINE_LOCATION, Manifest.permission.ACCESS_COARSE_LOCATION) { gps.start(1000) }
+        autoNeed(Manifest.permission.ACCESS_FINE_LOCATION, Manifest.permission.ACCESS_COARSE_LOCATION) { gps.start(1000) }
         show()
     }
 

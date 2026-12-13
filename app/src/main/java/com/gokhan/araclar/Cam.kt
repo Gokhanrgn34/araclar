@@ -80,7 +80,10 @@ class Cam(context: Context) {
     }
 
     fun close() {
+        // Önce iş parçacığı biter; böylece kare işlenirken okuyucu kapatılmaz.
+        thread?.quitSafely()
+        thread?.join(1500)
+        thread = null; handler = null
         device?.close(); device = null
-        thread?.quitSafely(); thread = null; handler = null
     }
 }

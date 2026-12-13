@@ -22,6 +22,7 @@ fun Context.dp(v: Int) = (v * resources.displayMetrics.density).toInt()
 abstract class Screen : Activity() {
     lateinit var root: LinearLayout
     private var pending: (() -> Unit)? = null
+    private var refused = false
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -84,9 +85,17 @@ abstract class Screen : Activity() {
         }
     }
 
+    /** onResume için: reddedildiyse tekrar sorup döngüye girmez. */
+    fun autoNeed(vararg perms: String, then: () -> Unit) {
+        if (!refused || perms.all { granted(it) }) need(*perms, then = then)
+    }
+
     override fun onRequestPermissionsResult(code: Int, permissions: Array<out String>, results: IntArray) {
         if (results.isNotEmpty() && results.all { it == PackageManager.PERMISSION_GRANTED }) pending?.invoke()
-        else toast("Bu araç için izin gerekli. Ayarlar → Uygulamalar → Araçlar → İzinler.")
+        else if (results.isNotEmpty()) {
+            refused = true
+            toast("Bu araç için izin gerekli. Ayarlar → Uygulamalar → Araçlar → İzinler.")
+        }
         pending = null
     }
 }

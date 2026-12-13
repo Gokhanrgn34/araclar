@@ -163,7 +163,7 @@ class TelemetryActivity : Screen() {
         sense.start(Sensor.TYPE_GRAVITY)
         sense.start(Sensor.TYPE_LINEAR_ACCELERATION)
         sense.start(Sensor.TYPE_GYROSCOPE)
-        need(Manifest.permission.ACCESS_FINE_LOCATION, Manifest.permission.ACCESS_COARSE_LOCATION) { gps.start(200) }
+        autoNeed(Manifest.permission.ACCESS_FINE_LOCATION, Manifest.permission.ACCESS_COARSE_LOCATION) { gps.start(200) }
     }
 
     override fun onPause() {

@@ -107,7 +107,7 @@ class OcrActivity : Screen() {
     override fun onResume() {
         super.onResume()
         active = true
-        need(Manifest.permission.CAMERA) {
+        autoNeed(Manifest.permission.CAMERA) {
             if (preview.isAvailable) open() else preview.surfaceTextureListener = object : TextureView.SurfaceTextureListener {
                 override fun onSurfaceTextureAvailable(s: SurfaceTexture, w: Int, h: Int) { if (active) open() }
                 override fun onSurfaceTextureSizeChanged(s: SurfaceTexture, w: Int, h: Int) {}

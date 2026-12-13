@@ -138,7 +138,7 @@ class NightActivity : Screen() {
 
     override fun onResume() {
         super.onResume()
-        need(Manifest.permission.CAMERA) { start() }
+        autoNeed(Manifest.permission.CAMERA) { start() }
     }
 
     override fun onPause() {

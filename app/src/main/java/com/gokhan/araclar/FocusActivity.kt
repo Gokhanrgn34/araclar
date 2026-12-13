@@ -71,7 +71,7 @@ class FocusActivity : Screen() {
         super.onResume()
         active = true
         sense.start(Sensor.TYPE_ROTATION_VECTOR)
-        need(Manifest.permission.CAMERA) { startCamera() }
+        autoNeed(Manifest.permission.CAMERA) { startCamera() }
     }
 
     private fun startCamera() {
