@@ -1,0 +1,46 @@
+name: APK derle
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  apk:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+      - uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: '8.14.3'
+      # Aynı imza kalsın ki yeni sürüm eskisinin üstüne kurulabilsin.
+      - uses: actions/cache@v4
+        with:
+          path: ~/.android/debug.keystore
+          key: imza-anahtari-v1
+      - name: İmza anahtarı
+        run: |
+          mkdir -p ~/.android
+          test -f ~/.android/debug.keystore || keytool -genkeypair -keystore ~/.android/debug.keystore \
+            -storepass android -keypass android -alias androiddebugkey -keyalg RSA -keysize 2048 \
+            -validity 10000 -dname "CN=Android Debug,O=Android,C=US"
+      - name: Test et ve derle
+        run: gradle --no-daemon testDebugUnitTest assembleDebug
+      - run: cp app/build/outputs/apk/debug/app-debug.apk Araclar.apk
+      - name: Sürüm yayınla
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if gh release view son-surum >/dev/null 2>&1; then
+            gh release upload son-surum Araclar.apk --clobber
+          else
+            gh release create son-surum Araclar.apk --title "Araçlar - son sürüm" \
+              --notes "Araclar.apk dosyasını indirip kur."
+          fi
